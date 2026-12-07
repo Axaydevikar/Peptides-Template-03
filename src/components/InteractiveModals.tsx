@@ -29,32 +29,32 @@ export function SearchModal({ open, onClose, onAddToCart }: SearchModalProps) {
       role="dialog"
       aria-modal="true"
       aria-label="Search peptides"
-      className="fixed inset-0 z-50 bg-[#23284e]/60 backdrop-blur-sm flex items-start justify-center p-4 pt-20"
+      className="fixed inset-0 z-50 bg-[#23284e]/60 backdrop-blur-sm flex items-start justify-center p-3 sm:p-4 pt-10 sm:pt-20"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-[28px] w-full max-w-[640px] p-6 shadow-2xl border border-[#eceeff]"
+        className="bg-white rounded-[24px] sm:rounded-[28px] w-full max-w-[640px] p-4 sm:p-6 shadow-2xl border border-[#eceeff]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#eceeff]">
+        <div className="flex items-center justify-between gap-3 pb-3 sm:pb-4 border-b border-[#eceeff]">
           <input
             type="search"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search peptides, blends, or lot codes..."
-            className="flex-1 text-[16px] text-[#23284e] placeholder:text-[#51607a] focus:outline-none"
+            className="flex-1 min-w-0 text-[15px] sm:text-[16px] text-[#23284e] placeholder:text-[#51607a] focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
-            className="text-[14px] font-bold text-[#403c6e] px-3 py-1.5 rounded-full bg-[#f2f1ff] cursor-pointer"
+            className="text-[13px] sm:text-[14px] font-bold text-[#403c6e] px-3 py-1.5 rounded-full bg-[#f2f1ff] shrink-0 cursor-pointer"
           >
             Close
           </button>
         </div>
 
-        <div className="mt-4 flex flex-col gap-3 max-h-[380px] overflow-y-auto">
+        <div className="mt-4 flex flex-col gap-3 max-h-[65vh] sm:max-h-[380px] overflow-y-auto">
           {filtered.length === 0 ? (
             <p className="text-[14px] text-[#51607a] py-6 text-center">
               No compounds matching &ldquo;{query}&rdquo;.
@@ -63,19 +63,19 @@ export function SearchModal({ open, onClose, onAddToCart }: SearchModalProps) {
             filtered.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center justify-between gap-4 p-3 rounded-[18px] bg-[#f8f7fe] hover:bg-[#f2f1ff] transition-colors"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 p-3 rounded-[18px] bg-[#f8f7fe] hover:bg-[#f2f1ff] transition-colors"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <img
                     src={item.image}
                     alt={item.name}
-                    className="size-[48px] object-cover rounded-[12px] bg-white shrink-0"
+                    className="size-[44px] sm:size-[48px] object-cover rounded-[12px] bg-white shrink-0"
                   />
                   <div className="min-w-0">
                     <p className="font-bold text-[15px] text-[#23284e] truncate">
                       {item.name}
                     </p>
-                    <p className="text-[13px] text-[#51607a]">
+                    <p className="text-[12px] sm:text-[13px] text-[#51607a]">
                       {item.detail} · Lot {item.lotCode} ({item.purity})
                     </p>
                   </div>
@@ -86,7 +86,7 @@ export function SearchModal({ open, onClose, onAddToCart }: SearchModalProps) {
                     onAddToCart(item);
                     onClose();
                   }}
-                  className="bg-[#403c6e] text-white text-[13px] font-bold px-4 py-2 rounded-full shrink-0 cursor-pointer"
+                  className="bg-[#403c6e] text-white text-[13px] font-bold px-4 py-2 rounded-full shrink-0 self-end sm:self-auto cursor-pointer"
                 >
                   Add {item.priceFormatted}
                 </button>
@@ -143,7 +143,7 @@ export function CartDrawer({
       onClick={onClose}
     >
       <div
-        className="bg-white w-full max-w-[440px] h-full flex flex-col justify-between p-6 shadow-2xl overflow-y-auto"
+        className="bg-white w-full max-w-[440px] h-full flex flex-col justify-between p-4 sm:p-6 shadow-2xl overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div>
@@ -308,37 +308,37 @@ export function CoaModal({ open, onClose }: CoaModalProps) {
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-[32px] w-full max-w-[640px] p-8 shadow-2xl border border-[#eceeff]"
+        className="bg-white rounded-[24px] sm:rounded-[32px] w-full max-w-[640px] max-h-[90vh] overflow-y-auto p-5 sm:p-8 shadow-2xl border border-[#eceeff]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#eceeff]">
-          <div>
-            <p className="font-bold text-[12px] text-[#826897] tracking-[1.44px] uppercase">
+        <div className="flex items-start justify-between gap-4 pb-4 sm:pb-5 border-b border-[#eceeff]">
+          <div className="min-w-0">
+            <p className="font-bold text-[11px] sm:text-[12px] text-[#826897] tracking-[1.44px] uppercase">
               CERTIFICATE OF ANALYSIS · LOT LOT-RETA-02
             </p>
-            <h3 className="font-extrabold text-[28px] text-[#23284e] mt-1">
+            <h3 className="font-extrabold text-[22px] sm:text-[28px] text-[#23284e] mt-1 leading-[1.15]">
               Retatrutide — 99.63% HPLC Purity
             </h3>
-            <p className="text-[14px] text-[#51607a] mt-1">
+            <p className="text-[13px] sm:text-[14px] text-[#51607a] mt-1">
               Tested by independent third-party analytical lab · Sep 26, 2026
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-[13px] font-bold text-[#403c6e] px-3 py-1.5 rounded-full bg-[#f2f1ff] cursor-pointer"
+            className="text-[13px] font-bold text-[#403c6e] px-3 py-1.5 rounded-full bg-[#f2f1ff] shrink-0 cursor-pointer"
           >
             Close
           </button>
         </div>
 
-        <div className="grid grid-cols-2 gap-3 my-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 my-5 sm:my-6">
           {COA_METRICS.map((m) => (
             <div key={m.label} className="bg-[#f8f7fe] rounded-[18px] p-4">
               <p className="text-[11px] font-bold uppercase tracking-[1.2px] text-[#51607a]">
                 {m.label}
               </p>
-              <p className="text-[26px] font-extrabold text-[#403c6e] mt-1">
+              <p className="text-[22px] sm:text-[26px] font-extrabold text-[#403c6e] mt-1">
                 {m.value}
               </p>
               <p className="text-[13px] text-[#51607a]">{m.method}</p>
@@ -391,7 +391,7 @@ export function SupportModal({ open, onClose }: SupportModalProps) {
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-[28px] w-full max-w-[480px] p-7 shadow-2xl"
+        className="bg-white rounded-[24px] sm:rounded-[28px] w-full max-w-[480px] max-h-[90vh] overflow-y-auto p-5 sm:p-7 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between pb-4 border-b border-[#eceeff]">

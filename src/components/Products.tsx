@@ -25,18 +25,18 @@ export function Products({
   return (
     <section
       id="products"
-      className="bg-white flex flex-col items-center px-6 lg:px-[120px] py-[80px] lg:py-[112px] w-full"
+      className="bg-white flex flex-col items-center px-4 sm:px-8 lg:px-12 xl:px-[120px] py-14 sm:py-20 lg:py-[112px] w-full"
     >
-      <div className="flex flex-col gap-[40px] items-center w-full max-w-[1200px]">
+      <div className="flex flex-col gap-8 sm:gap-[40px] items-center w-full max-w-[1200px]">
         <div className="flex flex-col gap-[12px] items-center text-center">
-          <h2 className="font-extrabold leading-[1.04] text-[40px] lg:text-[56px] text-[#061a3f] tracking-[-1.12px]">
+          <h2 className="font-extrabold leading-[1.04] text-[32px] sm:text-[40px] lg:text-[56px] text-[#061a3f] tracking-[-0.8px] sm:tracking-[-1.12px]">
             Most researched this month
           </h2>
-          <p className="font-normal leading-[1.6] text-[18px] text-[#51607a]">
+          <p className="font-normal leading-[1.6] text-[16px] sm:text-[18px] text-[#51607a]">
             Prices in CAD. Bundle 3+ vials and save up to 20%.
           </p>
           {activeCategoryName && (
-            <div className="flex items-center gap-2 pt-2">
+            <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
               <span className="text-[13px] font-semibold bg-[#f2f1ff] text-[#403c6e] px-3 py-1.5 rounded-full">
                 Filtered by: {activeCategoryName}
               </span>
@@ -51,29 +51,35 @@ export function Products({
           )}
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-[20px] items-start w-full">
+        <div className="flex flex-col lg:flex-row gap-[20px] items-stretch lg:items-start w-full">
           {/* Featured Bundle Card */}
-          <div className="feature-card-bg h-[620px] lg:h-[760px] overflow-hidden relative rounded-[32px] shrink-0 w-full lg:w-[384px]">
-            <p className="absolute font-bold leading-[1.2] left-[32px] text-[12px] text-[rgba(255,255,255,0.85)] top-[36px] tracking-[1.44px] uppercase">
-              BUNDLE &amp; SAVE
-            </p>
-            <h3 className="absolute font-extrabold leading-[1.08] left-[32px] text-[36px] lg:text-[40px] text-white top-[62px] tracking-[-0.6px] max-w-[320px]">
-              Mix any 10 vials, save 20%.
-            </h3>
-            <p className="absolute font-normal leading-[1.6] left-[32px] text-[16px] text-[rgba(255,255,255,0.85)] top-[168px] max-w-[300px]">
-              Discount applies automatically at checkout.
-            </p>
-            <div className="absolute left-1/2 -translate-x-1/2 lg:translate-x-0 lg:left-[-28px] size-[380px] lg:size-[440px] top-[210px] lg:top-[240px]">
-              <img
-                src={assets.vials.reta50}
-                alt="Mix any 10 vials bundle"
-                className="size-full object-cover pointer-events-none"
-              />
+          <div className="feature-card-bg min-h-[500px] sm:min-h-[560px] lg:h-[760px] overflow-hidden relative rounded-[28px] sm:rounded-[32px] shrink-0 w-full lg:w-[340px] xl:w-[384px] p-6 sm:p-8 flex flex-col justify-between">
+            <div className="relative z-10 flex flex-col gap-3">
+              <p className="font-bold leading-[1.2] text-[12px] text-[rgba(255,255,255,0.85)] tracking-[1.44px] uppercase">
+                BUNDLE &amp; SAVE
+              </p>
+              <h3 className="font-extrabold leading-[1.08] text-[30px] sm:text-[36px] lg:text-[40px] text-white tracking-[-0.6px] max-w-[320px]">
+                Mix any 10 vials, save 20%.
+              </h3>
+              <p className="font-normal leading-[1.6] text-[15px] sm:text-[16px] text-[rgba(255,255,255,0.85)] max-w-[300px]">
+                Discount applies automatically at checkout.
+              </p>
             </div>
+
+            <div className="relative flex justify-center lg:block my-2 lg:my-0 lg:flex-1">
+              <div className="size-[260px] sm:size-[320px] lg:size-[380px] xl:size-[440px] lg:absolute lg:left-[-28px] lg:top-[10px]">
+                <img
+                  src={assets.vials.reta50}
+                  alt="Mix any 10 vials bundle"
+                  className="size-full object-cover pointer-events-none"
+                />
+              </div>
+            </div>
+
             <button
               type="button"
               onClick={onBuildBundle}
-              className="absolute bg-white hover:bg-[#f7f5fb] transition-colors flex gap-[10px] items-center justify-center left-[32px] px-[26px] py-[16px] rounded-[999px] bottom-[32px] lg:bottom-auto lg:top-[680px] cursor-pointer"
+              className="relative z-10 self-start bg-white hover:bg-[#f7f5fb] transition-colors flex gap-[10px] items-center justify-center px-[24px] sm:px-[26px] py-[14px] sm:py-[16px] rounded-[999px] cursor-pointer"
             >
               <span className="font-bold leading-[1.2] text-[#0a5cb8] text-[15px] whitespace-nowrap">
                 Build a bundle
@@ -89,7 +95,7 @@ export function Products({
           </div>
 
           {/* Product Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-[20px] w-full lg:w-[796px]">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-[20px] w-full flex-1 min-w-0">
             {visibleProducts.map((product) => (
               <div
                 key={product.id}
