@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+:root {
+  --colour-white: #ffffff;
+  --colour-navy: #061a3f;
+  --colour-muted: #51607a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Archivo", sans-serif;
+    font-variation-settings: "wdth" 100;
+    color: #23284e;
+    background-color: #ffffff;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.hero-gradient {
+  background-image: linear-gradient(
+    159.33deg,
+    rgb(35, 40, 78) -24.976%,
+    rgb(64, 60, 110) 14.453%,
+    rgb(130, 104, 151) 47.497%,
+    rgb(220, 162, 158) 82.959%,
+    rgb(244, 201, 158) 113.58%,
+    rgb(244, 201, 158) 151.76%
+  );
+}
+
+.category-card-bg-a {
+  background-image:
+    radial-gradient(
+      128.25px 180px at 142.5px 300px,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    linear-gradient(90deg, rgb(242, 241, 255) 0%, rgb(242, 241, 255) 100%);
+}
+
+.category-card-bg-b {
+  background-image:
+    radial-gradient(
+      128.25px 180px at 142.5px 300px,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    linear-gradient(90deg, rgb(241, 240, 255) 0%, rgb(241, 240, 255) 100%);
+}
+
+.feature-card-bg {
+  background-image:
+    radial-gradient(
+      172.8px 342px at 192px 471.2px,
+      rgba(255, 255, 255, 0.3) 0%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    linear-gradient(90deg, rgb(130, 104, 151) 0%, rgb(130, 104, 151) 100%);
+}
+
+.product-tile-bg {
+  background-image: radial-gradient(
+    118px 110px at 118px 143px,
+    rgba(233, 220, 243, 1) 0%,
+    rgba(255, 255, 255, 1) 100%
+  );
+}
+
+.price-chip-gradient {
+  background-image: linear-gradient(
+    157.66deg,
+    rgb(130, 104, 151) 0%,
+    rgb(220, 162, 158) 100%
+  );
+}
+
+.coa-section-bg {
+  background-image:
+    radial-gradient(
+      720px 391px at 50% 50%,
+      rgba(243, 229, 255, 1) 0%,
+      rgba(255, 255, 255, 1) 100%
+    ),
+    linear-gradient(90deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%);
+}
+
+.bundle-banner-bg {
+  background-image:
+    radial-gradient(
+      540px 207px at 75% 60%,
+      rgba(255, 255, 255, 0.3) 0%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    linear-gradient(
+      159.03deg,
+      rgb(64, 60, 110) 0%,
+      rgb(130, 104, 151) 50%,
+      rgb(244, 201, 158) 100%
+    );
+}
